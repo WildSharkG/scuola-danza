@@ -1,0 +1,24 @@
+{{/* "Tracce": il disegno che ogni disciplina lascerebbe sul pavimento della sala,
+     con un punto dove si parte. Uso: {{ partial "components/traccia.html" "classica" }} */}}
+{{ $t := dict
+  "danzatricita" "M36 100C52 8 168 8 186 100M214 100C222 56 264 56 272 100"
+  "esploratori"  "M36 96C66 16 104 122 140 62S206 22 224 66S262 104 288 34"
+  "abc"          "M36 100Q66 62 100 100Q142 38 190 100Q238 12 284 100"
+  "classica"     "M36 106C112 104 172 86 178 50C182 22 146 18 144 46C142 88 226 86 284 22"
+  "moderna"      "M36 98L94 34L128 98L202 26L222 84L284 46"
+  "reggaeton"    "M36 98V74M67 98V42M98 98V66M129 98V26M160 98V74M191 98V42M222 98V66M253 98V26M284 98V74"
+  "caraibici"    "M160 64C122 4 44 8 44 64S122 124 160 64S276 8 276 64S198 124 160 64"
+  "gruppo"       "M36 40Q67 14 98 40T160 40T222 40T284 40M36 70Q67 44 98 70T160 70T222 70T284 70M36 100Q67 74 98 100T160 100T222 100T284 100"
+  "pilates"      "M36 104H284M92 104A68 68 0 0 1 228 104M122 104A38 38 0 0 1 198 104"
+  "privata"      "M160 64C160 54 176 54 176 68C176 88 140 88 140 62C140 32 198 30 198 66C198 112 116 110 116 60C116 20 200 4 284 28"
+}}
+{{ $p := dict
+  "danzatricita" (slice 36 100) "esploratori" (slice 36 96) "abc" (slice 36 100) "classica" (slice 36 106)
+  "moderna" (slice 36 98) "reggaeton" (slice 36 98) "caraibici" (slice 160 64) "gruppo" (slice 36 100)
+  "pilates" (slice 36 104) "privata" (slice 160 64)
+}}
+{{ $id := . | default "classica" }}
+{{ with index $t $id }}
+{{ $punto := index $p $id }}
+<svg class="traccia traccia--{{ $id }}" viewBox="0 0 320 128" aria-hidden="true" focusable="false"><path d="{{ . }}"/><circle cx="{{ index $punto 0 }}" cy="{{ index $punto 1 }}" r="7"/></svg>
+{{ else }}{{ errorf "Traccia sconosciuta: %s" $id }}{{ end }}

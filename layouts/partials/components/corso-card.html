@@ -1,5 +1,40 @@
-<div class="corso-card">
-  <span class="corso-card__nome">{{ .nome }}</span>
-  {{ if .eta }}<span class="corso-card__eta">{{ .eta }}</span>{{ end }}
-  {{ if .descrizione }}<span class="corso-card__descrizione">{{ .descrizione }}</span>{{ end }}
-</div>
+{{ $fasce := partial "corso-fasce.html" . }}
+{{ $messaggio := printf "Buongiorno, vorrei ricevere informazioni sul corso: %s." .nome }}
+<article class="corso" id="{{ .id }}" data-fasce="{{ delimit $fasce " " }}" aria-labelledby="corso-{{ .id }}">
+  <div class="pannello pannello--{{ index $fasce 0 }}">
+    {{ if .immagine }}
+      {{ partial "components/foto.html" (dict "src" .immagine "alt" (.immagine_alt | default "") "larghezze" (slice 400 700 1000) "sizes" "(max-width: 699px) 92vw, 380px") }}
+    {{ else }}{{ partial "components/traccia.html" .traccia }}{{ end }}
+  </div>
+  <div class="corso__corpo">
+    <h3 class="corso__nome" id="corso-{{ .id }}">{{ .nome }}</h3>
+    {{ with .metodo }}<p class="corso__metodo">{{ . }}</p>{{ end }}
+    {{ if or .eta .volte }}
+    <ul class="badges">
+      {{ with .eta }}<li>{{ . }}</li>{{ end }}
+      {{ with .volte }}<li>{{ partial "volte.html" . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+    {{ with .descrizione }}<p>{{ . }}</p>{{ end }}
+    {{ with .orari }}<p><strong>Orari:</strong> {{ . }}</p>{{ end }}
+    {{ with .livelli }}
+    <details class="dettagli">
+      <summary>{{ $.livelli_nome | default "Livelli" }} ({{ len . }})</summary>
+      <ul class="livelli">
+        {{ range . }}
+        <li>
+          <strong>{{ .nome }}</strong>
+          {{ $info := slice }}
+          {{ with .eta }}{{ $info = $info | append . }}{{ end }}
+          {{ with .volte }}{{ $info = $info | append (partial "volte.html" .) }}{{ end }}
+          {{ with .orari }}{{ $info = $info | append . }}{{ end }}
+          {{ with $info }}<span>{{ delimit . ", " }}</span>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+    </details>
+    {{ end }}
+    {{ with .link }}<p><a href="{{ .url }}" target="_blank" rel="noopener">{{ .testo }}</a></p>{{ end }}
+    <a class="btn btn--contorno corso__cta" href="{{ partial "whatsapp-url.html" $messaggio }}" target="_blank" rel="noopener">{{ partial "components/icona.html" "whatsapp" }}Chiedi informazioni<span class="nascosto"> su {{ .nome }} (WhatsApp)</span></a>
+  </div>
+</article>

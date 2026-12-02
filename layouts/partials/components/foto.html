@@ -1,0 +1,19 @@
+{{/* Foto responsive da assets/img/foto/ (o da "risorsa"): WebP in più larghezze,
+     con dimensioni dichiarate per non far saltare la pagina.
+     Parametri: src o risorsa, alt, larghezze, sizes, classe, subito (niente lazy). */}}
+{{ $img := .risorsa }}
+{{ if not $img }}{{ $img = resources.Get (printf "img/foto/%s" .src) }}{{ end }}
+{{ if not $img }}{{ errorf "Foto non trovata: assets/img/foto/%s" .src }}{{ end }}
+{{ $set := slice }}
+{{ $base := "" }}
+{{ range .larghezze }}
+  {{ if le . $img.Width }}
+    {{ $base = $img.Resize (printf "%dx webp" .) }}
+    {{ $set = $set | append (printf "%s %dw" $base.RelPermalink .) }}
+  {{ end }}
+{{ end }}
+{{ if not $base }}
+  {{ $base = $img.Resize (printf "%dx webp" $img.Width) }}
+  {{ $set = slice (printf "%s %dw" $base.RelPermalink $img.Width) }}
+{{ end }}
+<img src="{{ $base.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes }}" width="{{ $base.Width }}" height="{{ $base.Height }}" alt="{{ .alt }}"{{ with .classe }} class="{{ . }}"{{ end }}{{ if .subito }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">

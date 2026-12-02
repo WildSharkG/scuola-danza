@@ -1,52 +1,158 @@
-# Elenco corsi "principali".
-# I corsi di DanzatricitÃ  hanno una loro collection separata: data/danzatricita.yaml
+# Elenco UNICO dei corsi: da qui nascono le schede, la tabella della frequenza,
+# le categorie e l'anteprima in home. Basta modificare un corso in questo file.
 #
-# Campi:
-#   nome        - testo, obbligatorio. Per andare a capo in un punto preciso,
-#                 inserisci "\n" dove vuoi che il testo si spezzi.
-#   eta         - testo libero, facoltativo (es. "Dai 5 anni"). Lascia "" se non serve.
-#   descrizione - testo libero, facoltativo, una riga breve.
-#   ordine      - numero: più basso = più in alto nell'elenco
-#   visibile    - true per mostrarlo, false per nasconderlo senza cancellarlo
+# Campi (solo "id" e "nome" sono obbligatori; quelli assenti non compaiono sul sito):
+#   id           - codice breve senza spazi, unico (diventa il link /corsi/#id)
+#   nome         - nome del corso
+#   metodo       - precisazione sotto il nome
+#   eta          - testo libero, es. "Dai 5 anni"
+#   descrizione  - una o due frasi
+#   fasce        - a quali filtri appartiene (codici in data/fasce.yaml).
+#                  Serve solo ai filtri: l'età mostrata è quella del campo "eta".
+#   volte        - lezioni a settimana (numero)
+#   orari        - testo libero, es. "Lunedì e mercoledì, 17:00"
+#   livelli      - elenco di livelli o percorsi, ognuno con nome, eta, volte, fasce, orari.
+#                  Se i livelli hanno le loro "volte", in frequenza appare una riga per livello.
+#   livelli_nome - titolo dell'elenco ("Livelli" se assente)
+#   link         - sito di approfondimento: testo e url
+#   traccia      - disegno della scheda (vedi layouts/partials/components/traccia.html)
+#   immagine     - foto in assets/img/foto/, es. "pilates.jpg": sostituisce il disegno
+#   immagine_alt - descrizione della foto per chi non la vede
+#   in_evidenza  - true per mostrarlo nell'anteprima in home
+#   ordine       - numero: più basso = più in alto
+#   visibile     - false per nasconderlo senza cancellarlo
 
-- nome: "Piccoli esploratori"
-  eta: "Dai 3 anni"
-  descrizione: "Esplorazioni motorie basate sui concetti di movimento"
+- id: danzatricita
+  nome: "Danzatricità"
+  descrizione: "Un percorso ludico-motorio che accompagna la crescita, dai primi mesi di vita fino all'età adulta."
+  eta: "Dai primi mesi"
+  volte: 1
+  livelli_nome: "Percorsi"
+  livelli:
+    - nome: "Con il genitore"
+      eta: "Dai 0 mesi"
+      fasce: [prima-infanzia]
+    - nome: "In autonomia"
+      fasce: [prima-infanzia]
+    - nome: "In lingua straniera"
+      fasce: [prima-infanzia]
+    - nome: "In inclusione"
+      fasce: [prima-infanzia]
+    - nome: "In anzianità"
+      fasce: [adulti]
+  link:
+    testo: "Il metodo su danzatricita.it"
+    url: "https://www.danzatricita.it/"
+  traccia: danzatricita
+  in_evidenza: true
   ordine: 1
   visibile: true
 
-- nome: "Danza classica\n(Metodo Royal Academy of Dance)"
-  eta: "Dai 5 anni"
-  descrizione: "Possibilità di esami di livello"
+- id: piccoli-esploratori
+  nome: "Piccoli esploratori"
+  eta: "3 anni"
+  descrizione: "Esplorazioni motorie basate sui concetti di movimento."
+  fasce: [prima-infanzia]
+  volte: 2
+  traccia: esploratori
   ordine: 2
   visibile: true
 
-- nome: "Danza moderna\n(contemporary modern)"
-  eta: "Dai 5 anni"
-  descrizione: "Possibilità di esami di livello"
+- id: abc-danza
+  nome: "ABC Danza"
+  eta: "4 anni"
+  fasce: [prima-infanzia]
+  volte: 2
+  traccia: abc
   ordine: 3
   visibile: true
 
-- nome: "Reggaeton"
-  eta: "Dai 10 anni"
-  descrizione: ""
+- id: danza-classica
+  nome: "Danza classica"
+  metodo: "Metodo Royal Academy of Dance"
+  eta: "Dai 5 anni"
+  descrizione: "Possibilità di esami di livello."
+  livelli:
+    - nome: "Primary classico"
+      eta: "Dai 5 anni"
+      volte: 2
+      fasce: [bambini]
+    - nome: "Classico 1"
+      eta: "Dagli 8 anni"
+      volte: 2
+      fasce: [bambini, ragazzi]
+    - nome: "Classico adulti"
+      eta: "Adulti"
+      volte: 2
+      fasce: [adulti]
+  traccia: classica
+  in_evidenza: true
   ordine: 4
   visibile: true
 
-- nome: "Caraibici"
-  eta: "Dagli 8 anni"
-  descrizione: ""
+- id: danza-moderna
+  nome: "Danza moderna"
+  metodo: "Contemporary modern"
+  eta: "Dai 5 anni"
+  descrizione: "Possibilità di esami di livello."
+  livelli:
+    - nome: "Moderno mini"
+      eta: "Dai 5 anni"
+      volte: 1
+      fasce: [bambini]
+    - nome: "Moderno junior"
+      eta: "Dagli 8 anni"
+      volte: 2
+      fasce: [bambini, ragazzi]
+    - nome: "Moderno adulti"
+      eta: "Adulti"
+      volte: 1
+      fasce: [adulti]
+  traccia: moderna
+  in_evidenza: true
   ordine: 5
   visibile: true
 
-- nome: "Balli di gruppo"
-  eta: "Per tutti"
-  descrizione: ""
+- id: reggaeton
+  nome: "Reggaeton"
+  eta: "Dai 10 anni"
+  fasce: [bambini, ragazzi, adulti]
+  volte: 1
+  traccia: reggaeton
   ordine: 6
   visibile: true
 
-- nome: "Pilates"
-  eta: ""
-  descrizione: "Pilates clinico a cura di una fisioterapista"
+- id: caraibici
+  nome: "Caraibici"
+  eta: "Dagli 8 anni"
+  fasce: [bambini, ragazzi, adulti]
+  volte: 1
+  traccia: caraibici
   ordine: 7
+  visibile: true
+
+- id: balli-di-gruppo
+  nome: "Balli di gruppo"
+  eta: "Per tutti"
+  fasce: [bambini, ragazzi, adulti]
+  volte: 1
+  traccia: gruppo
+  ordine: 8
+  visibile: true
+
+- id: pilates
+  nome: "Pilates"
+  descrizione: "Pilates clinico a cura di una fisioterapista."
+  fasce: [adulti, benessere]
+  volte: 2
+  traccia: pilates
+  in_evidenza: true
+  ordine: 9
+  visibile: true
+
+- id: lezioni-private
+  nome: "Lezioni private"
+  fasce: [prima-infanzia, bambini, ragazzi, adulti, benessere]
+  traccia: privata
+  ordine: 10
   visibile: true
