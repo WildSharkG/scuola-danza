@@ -2,12 +2,12 @@
 <html lang="it">
 {{ partial "head.html" . }}
 <body>
+  <a class="salta" href="#contenuto">Salta al contenuto</a>
   {{ partial "header-nav.html" . }}
-  <main>
+  <main id="contenuto" tabindex="-1">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
-  {{ $js := resources.Get "js/main.js" | js.Build | minify | fingerprint }}
-  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  {{ partial "barra-mobile.html" . }}
 </body>
 </html>

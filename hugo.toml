@@ -1,13 +1,13 @@
-# Sostituisci "TUO-UTENTE" col nome utente/organizzazione GitHub reale.
-# Se il repository si chiama esattamente "TUO-UTENTE.github.io", il sito
-# è servito alla radice: usa "https://TUO-UTENTE.github.io/" invece
-# (vedi docs/DEPLOYMENT-GITHUB.md Parte A.2).
+# Il sito è pubblicato nella sottocartella /scuola-danza/ di GitHub Pages:
+# nei template i link interni passano sempre da "relURL", "absURL" o dal
+# partial "link-interno.html". Se cambia il dominio basta aggiornare baseURL.
 baseURL = "https://wildsharkg.github.io/scuola-danza/"
-locale = "it_IT"
+locale = "it-IT"
+defaultContentLanguage = "it"
 title = "A un passo dal sogno"
 
-# Sito one-page: niente RSS/sitemap/robots, non servono per una singola pagina statica.
-disableKinds = ["RSS", "sitemap", "taxonomy", "term", "404"]
+enableRobotsTXT = true
+disableKinds = ["RSS", "taxonomy", "term"]
 
 # Nessun analytics/tracker per scelta di progetto: restiamo leggeri e senza cookie banner.
 [services]
@@ -15,4 +15,40 @@ disableKinds = ["RSS", "sitemap", "taxonomy", "term", "404"]
     ID = ""
 
 [params]
-  descrizione = "Scuola di danza classica, danza moderna, danzatricità e pilates per bambini e adulti."
+  descrizione = "A un passo dal sogno, Centro Studi Danza a Turi (BA). Corsi di danza, movimento e benessere per bambini, ragazzi e adulti."
+
+[imaging]
+  quality = 78
+
+# Voci del menu. "url" è relativo alla radice del sito, senza "/" iniziale.
+[menus]
+  [[menus.main]]
+    name = "Home"
+    weight = 1
+    [menus.main.params]
+      dest = ""
+  [[menus.main]]
+    name = "I corsi"
+    weight = 2
+    [menus.main.params]
+      dest = "corsi/"
+  [[menus.main]]
+    name = "Frequenza"
+    weight = 3
+    [menus.main.params]
+      dest = "corsi/#frequenza"
+  [[menus.main]]
+    name = "La scuola"
+    weight = 4
+    [menus.main.params]
+      dest = "#scuola"
+  [[menus.main]]
+    name = "Recensioni"
+    weight = 5
+    [menus.main.params]
+      dest = "#recensioni"
+  [[menus.main]]
+    name = "Contatti"
+    weight = 6
+    [menus.main.params]
+      dest = "#contatti"

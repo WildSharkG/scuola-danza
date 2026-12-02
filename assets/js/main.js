@@ -1,157 +1,161 @@
 /*
- * Vanilla JS, nessuna dipendenza esterna. Riscrittura "logica" delle
- * interazioni del design di riferimento (che usava React):
- *  - toggle del menu mobile
- *  - header che diventa opaco allo scroll
- *  - parallax leggero sull'immagine dell'hero
- *  - fade-in delle sezioni allo scroll (IntersectionObserver)
- *  - contatori animati in "Chi siamo"
+ * JavaScript senza dipendenze. Il sito si legge e si usa anche senza:
+ * qui ci sono solo menu mobile, filtri dei corsi, mappa su richiesta e
+ * comparsa graduale delle sezioni.
  */
 (function () {
   "use strict";
 
-  /* ---------- Header: stato "scrolled" ---------- */
-  var header = document.getElementById("site-header");
-  function aggiornaHeader() {
-    if (!header) return;
-    if (window.scrollY > 40) {
-      header.classList.add("is-scrolled");
-    } else {
-      header.classList.remove("is-scrolled");
-    }
-  }
-
-  /* ---------- Parallax leggero sull'hero (orizzontale) ---------- */
-  var heroBg = document.getElementById("hero-bg");
-  var heroMobileQuery = window.matchMedia("(max-width: 899px)");
-  function aggiornaParallax() {
-    if (!heroBg) return;
-    // Sotto i 900px il CSS toglie lo zoom (transform: scale(1)) per mostrare
-    // più foto possibile: senza margine extra, qualunque scorrimento
-    // orizzontale scoprirebbe il bordo, quindi lo si disattiva qui.
-    if (heroMobileQuery.matches) {
-      heroBg.style.transform = "scale(1)";
-      return;
-    }
-    // Il CSS applica "scale(1.2)" DOPO che il ritaglio (object-fit: cover)
-    // è già stato calcolato sulla dimensione originale (100% x 780px) — così
-    // il ritaglio resta identico all'originale, e lo zoom crea solo il
-    // margine per lo scorrimento (10% per lato, essendo lo zoom del 20%).
-    // "translateX" va scritto PRIMA di "scale" nella stringa: così viene
-    // applicato per ultimo, in px reali non moltiplicati dallo zoom, e il
-    // calcolo del limite (proporzionale a offsetWidth, la larghezza a
-    // schermo prima del transform) resta corretto a qualunque risoluzione.
-    // NOTA: se si aumenta ulteriormente lo spostamento (0.07) o la velocità
-    // (0.4) qui sotto, va aumentato anche lo scale() in CSS in proporzione
-    // (margine disponibile = (scale-1)/2 per lato), altrimenti si rischia
-    // di scoprire il bordo della foto durante lo scroll.
-    var maxOffsetX = heroBg.offsetWidth * 0.07; // < 10% di margine: sicurezza
-    var offsetX = Math.min(window.scrollY * 0.4, maxOffsetX);
-    // scroll giù -> foto a sinistra; scroll su -> torna verso destra
-    heroBg.style.transform = "translateX(" + (offsetX * -1) + "px) scale(1.2)";
-  }
-
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      aggiornaHeader();
-      aggiornaParallax();
-      ticking = false;
-    });
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  aggiornaHeader();
-  aggiornaParallax();
+  var radice = document.documentElement;
+  radice.classList.add("js");
+  var menoMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Menu mobile ---------- */
-  var navToggle = document.getElementById("nav-toggle");
-  var navMobile = document.getElementById("nav-mobile");
+  var toggle = document.getElementById("nav-toggle");
+  var menu = document.getElementById("nav-mobile");
 
-  function chiudiMenu() {
-    if (!navToggle || !navMobile) return;
-    navToggle.classList.remove("is-open");
-    navMobile.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  }
-
-  if (navToggle && navMobile) {
-    navToggle.addEventListener("click", function () {
-      var aperto = navMobile.classList.toggle("is-open");
-      navToggle.classList.toggle("is-open", aperto);
-      navToggle.setAttribute("aria-expanded", aperto ? "true" : "false");
+  if (toggle && menu) {
+    var impostaMenu = function (aperto) {
+      menu.hidden = !aperto;
+      toggle.setAttribute("aria-expanded", String(aperto));
+    };
+    toggle.addEventListener("click", function () {
+      impostaMenu(menu.hidden);
     });
-
-    navMobile.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", chiudiMenu);
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) impostaMenu(false);
     });
-  }
-
-  /* ---------- Fade-in allo scroll (data-reveal) ---------- */
-  var elementiReveal = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && elementiReveal.length) {
-    var revealObserver = new IntersectionObserver(
-      function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    );
-    elementiReveal.forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  } else {
-    // Nessun IntersectionObserver disponibile: mostra tutto subito.
-    elementiReveal.forEach(function (el) {
-      el.classList.add("is-visible");
-    });
-  }
-
-  /* ---------- Contatori animati ("Chi siamo") ---------- */
-  var contatoriRow = document.querySelector("[data-counters]");
-  if (contatoriRow) {
-    function animaContatori() {
-      var numeri = contatoriRow.querySelectorAll("[data-count-target]");
-      var durata = 1200;
-      var inizio = null;
-
-      function step(timestamp) {
-        if (inizio === null) inizio = timestamp;
-        var t = Math.min(1, (timestamp - inizio) / durata);
-        var ease = 1 - Math.pow(1 - t, 3); // easeOutCubic
-
-        numeri.forEach(function (el) {
-          var target = parseInt(el.getAttribute("data-count-target"), 10) || 0;
-          var suffisso = el.getAttribute("data-count-suffix") || "";
-          el.textContent = Math.round(target * ease) + suffisso;
-        });
-
-        if (t < 1) requestAnimationFrame(step);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) {
+        impostaMenu(false);
+        toggle.focus();
       }
-      requestAnimationFrame(step);
-    }
-
-    if ("IntersectionObserver" in window) {
-      var counterObserver = new IntersectionObserver(
-        function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              animaContatori();
-              observer.disconnect();
-            }
-          });
-        },
-        { threshold: 0.4 }
-      );
-      counterObserver.observe(contatoriRow);
-    } else {
-      animaContatori();
-    }
+    });
+    // Clic fuori, o Tab oltre l'ultima voce: il menu non resta sopra la pagina.
+    var chiudiSeFuori = function (e) {
+      if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) impostaMenu(false);
+    };
+    document.addEventListener("click", chiudiSeFuori);
+    document.addEventListener("focusin", chiudiSeFuori);
+    // Deve coincidere con il breakpoint del menu desktop in main.css.
+    window.matchMedia("(min-width: 1100px)").addEventListener("change", function () {
+      impostaMenu(false);
+    });
   }
 
+  /* ---------- Filtri dei corsi ---------- */
+  var area = document.querySelector("[data-filtri]");
+  if (area) {
+    var pulsanti = Array.prototype.slice.call(area.querySelectorAll("[data-fascia]"));
+    var voci = Array.prototype.slice.call(area.querySelectorAll("[data-fasce]"));
+    var esito = area.querySelector("[data-esito]");
+    var vuoto = area.querySelector("[data-vuoto]");
+    var barra = area.querySelector(".filtri");
+    var frequenza = document.getElementById("frequenza");
+
+    var fasciaDaUrl = function () {
+      var f = new URLSearchParams(location.search).get("fascia") || "";
+      return pulsanti.some(function (p) { return p.dataset.fascia === f; }) ? f : "";
+    };
+
+    var applica = function (fascia) {
+      var schede = 0;
+      voci.forEach(function (v) {
+        var mostra = !fascia || v.dataset.fasce.split(" ").indexOf(fascia) !== -1;
+        v.hidden = !mostra;
+        if (mostra && v.classList.contains("corso")) schede++;
+      });
+      var nome = "";
+      pulsanti.forEach(function (p) {
+        var attivo = p.dataset.fascia === fascia;
+        p.setAttribute("aria-pressed", String(attivo));
+        if (attivo) {
+          nome = p.textContent;
+          // Su smartphone la barra scorre: tiene visibile il filtro scelto.
+          var fila = p.parentElement;
+          fila.scrollLeft = p.offsetLeft - (fila.clientWidth - p.offsetWidth) / 2;
+        }
+      });
+      esito.textContent = schede + (schede === 1 ? " corso" : " corsi") + (fascia ? " per: " + nome : "");
+      vuoto.hidden = schede > 0;
+      frequenza.hidden = schede === 0;
+    };
+
+    var indirizzo = function (fascia, ancora) {
+      return location.pathname + (fascia ? "?fascia=" + fascia : "") + (ancora || "");
+    };
+
+    area.addEventListener("click", function (e) {
+      var p = e.target.closest("[data-fascia]");
+      if (p) {
+        // Chi sta leggendo la frequenza ci resta; altrimenti si torna all'inizio del catalogo.
+        var inFrequenza = frequenza.getBoundingClientRect().top < window.innerHeight / 2;
+        var incollata = area.getBoundingClientRect().top < barra.getBoundingClientRect().top - 1;
+        applica(p.dataset.fascia);
+        history.pushState(null, "", indirizzo(p.dataset.fascia));
+        if (inFrequenza && !frequenza.hidden) frequenza.scrollIntoView({ behavior: "auto" });
+        else if (incollata) area.scrollIntoView({ behavior: "auto" });
+        return;
+      }
+      // Dalla tabella alla scheda: se il filtro la nasconde, si torna a "Tutti".
+      var link = e.target.closest('a[href^="#"]');
+      var scheda = link && document.getElementById(link.getAttribute("href").slice(1));
+      if (scheda && scheda.hidden) {
+        applica("");
+        history.replaceState(null, "", indirizzo(""));
+      }
+    });
+
+    window.addEventListener("popstate", function () {
+      applica(fasciaDaUrl());
+    });
+    applica(fasciaDaUrl());
+  }
+
+  /* ---------- Mappa su richiesta ---------- */
+  var mappa = document.querySelector("[data-mappa]");
+  if (mappa) {
+    var apri = mappa.querySelector("[data-mappa-apri]");
+    apri.hidden = false;
+    mappa.querySelector("[data-mappa-nota]").hidden = false;
+    apri.addEventListener("click", function () {
+      var iframe = document.createElement("iframe");
+      iframe.src = mappa.dataset.mappa;
+      iframe.title = "Mappa della sede";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.tabIndex = 0;
+      mappa.replaceChildren(iframe);
+      iframe.focus();
+    });
+  }
+
+  /* ---------- Barra mobile ----------
+     In home resta nascosta finché si vedono gli stessi pulsanti nella hero. */
+  var barraMobile = document.querySelector(".barra-mobile");
+  var azioniHero = document.querySelector(".hero .azioni");
+  if (barraMobile && azioniHero && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (voci) {
+      barraMobile.classList.toggle("e-nascosta", voci[0].isIntersecting);
+    }).observe(azioniHero);
+  }
+
+  /* ---------- Comparsa graduale ----------
+     Nasconde solo ciò che è ancora sotto lo schermo, così nulla sparisce
+     mentre lo si guarda e senza JavaScript è tutto visibile. */
+  if ("IntersectionObserver" in window && !menoMovimento) {
+    var osservatore = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        if (v.isIntersecting) {
+          v.target.classList.remove("in-attesa");
+          osservatore.unobserve(v.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("[data-reveal]").forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add("in-attesa");
+        osservatore.observe(el);
+      }
+    });
+  }
 })();

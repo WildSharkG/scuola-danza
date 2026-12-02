@@ -1,6 +1,27 @@
+{{ $c := hugo.Data.contatti }}
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__brand">A un passo dal sogno</div>
-    <div class="site-footer__copy">&copy; {{ now.Year }} &middot; Scuola di danza per bambini e adulti</div>
+    <div class="site-footer__scuola">
+      <img src="{{ relURL "img/logo-mark.png" }}" alt="" width="48" height="48" loading="lazy">
+      <p class="site-footer__nome">A un passo dal sogno</p>
+      <p>Centro Studi Danza a Turi. Corsi di danza, movimento e benessere per bambini, ragazzi e adulti.</p>
+    </div>
+    <nav aria-label="Piè di pagina">
+      <h2>Il sito</h2>
+      <ul>
+        {{ range site.Menus.main }}<li><a href="{{ partial "link-interno.html" .Params.dest }}">{{ .Name }}</a></li>{{ end }}
+      </ul>
+    </nav>
+    <div>
+      <h2>Contatti</h2>
+      <ul>
+        <li><a href="tel:+{{ $c.whatsapp.numero }}">{{ $c.telefono }}</a></li>
+        <li><a class="contatto__email" href="mailto:{{ $c.email }}">{{ replace $c.email "@" "<wbr>@" | safeHTML }}</a></li>
+        <li><a href="{{ $c.mappa_link }}" target="_blank" rel="noopener">{{ $c.indirizzo.via }}, {{ $c.indirizzo.citta }} ({{ $c.indirizzo.provincia }})</a></li>
+        {{ with $c.social.instagram }}<li><a href="{{ . }}" target="_blank" rel="noopener">Instagram</a></li>{{ end }}
+        {{ with $c.social.facebook }}<li><a href="{{ . }}" target="_blank" rel="noopener">Facebook</a></li>{{ end }}
+      </ul>
+    </div>
   </div>
+  <p class="site-footer__copy">&copy; {{ now.Year }} {{ $c.nome_legale }}</p>
 </footer>

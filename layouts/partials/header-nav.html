@@ -1,24 +1,35 @@
+{{ $qui := .RelPermalink }}
 <header class="site-header" id="site-header">
   <div class="site-header__inner">
-    <a href="#" class="brand" aria-label="Torna in cima alla pagina">
-      <img src="{{ "img/logo-mark.png" | relURL }}" alt="" class="brand__mark" width="28" height="28">
-      <span class="brand__text">A un passo dal sogno - Centro Studi Danza</span>
+    <a href="{{ relURL "" }}" class="brand">
+      <img src="{{ relURL "img/logo-mark.png" }}" alt="" class="brand__mark" width="40" height="40">
+      <span class="brand__text"><span class="brand__nome">A un passo dal sogno</span> <span class="brand__tipo">Centro Studi Danza</span></span>
     </a>
 
-    <nav class="nav nav--desktop" aria-label="Navigazione principale">
-      {{ range partial "sezioni-attive.html" . }}
-        <a href="#{{ .Params.tipo }}" class="nav__link">{{ .Params.nav_label }}</a>
-      {{ end }}
+    <nav class="nav-desktop" aria-label="Principale">
+      <ul>
+        {{ range site.Menus.main }}
+        {{ $url := partial "link-interno.html" .Params.dest }}
+        <li><a href="{{ $url }}"{{ if eq $url $qui }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
     </nav>
 
-    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Apri il menu">
-      <span></span><span></span><span></span>
+    <a class="btn btn--primario btn--piccolo site-header__cta" href="{{ partial "whatsapp-url.html" "" }}" target="_blank" rel="noopener" aria-label="Contattaci su WhatsApp">{{ partial "components/icona.html" "whatsapp" }}Contattaci</a>
+
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile">
+      <span class="nascosto">Menu</span>
+      <span class="nav-toggle__linea"></span><span class="nav-toggle__linea"></span><span class="nav-toggle__linea"></span>
     </button>
   </div>
 
-  <nav class="nav nav--mobile" id="nav-mobile" aria-label="Navigazione principale (mobile)">
-    {{ range partial "sezioni-attive.html" . }}
-      <a href="#{{ .Params.tipo }}" class="nav__link nav__link--mobile">{{ .Params.nav_label }}</a>
-    {{ end }}
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Menu" hidden>
+    <ul>
+      {{ range site.Menus.main }}
+      {{ $url := partial "link-interno.html" .Params.dest }}
+      <li><a href="{{ $url }}"{{ if eq $url $qui }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+    <a class="btn btn--primario" href="{{ partial "whatsapp-url.html" "" }}" target="_blank" rel="noopener">{{ partial "components/icona.html" "whatsapp" }}Contattaci su WhatsApp</a>
   </nav>
 </header>

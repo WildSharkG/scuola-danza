@@ -1,0 +1,3 @@
+{{/* Link a una pagina o sezione del sito, valido anche nella sottocartella di
+     GitHub Pages. Uso: {{ partial "link-interno.html" "corsi/#frequenza" }} */}}
+{{ return printf "%s%s" (relURL "") . }}
