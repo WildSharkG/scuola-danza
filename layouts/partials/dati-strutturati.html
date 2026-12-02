@@ -1,0 +1,28 @@
+{{/* JSON-LD per Google, ricavato da data/contatti.yaml. schema.org non ha un
+     tipo "scuola di danza": SportsActivityLocation è il LocalBusiness più vicino. */}}
+{{ $c := hugo.Data.contatti }}
+{{ $social := slice }}
+{{ range slice $c.social.instagram $c.social.facebook }}{{ with . }}{{ $social = $social | append . }}{{ end }}{{ end }}
+{{ $d := dict
+  "@context" "https://schema.org"
+  "@type" "SportsActivityLocation"
+  "@id" (printf "%s#scuola" site.Home.Permalink)
+  "name" "A un passo dal sogno - Centro Studi Danza"
+  "legalName" $c.nome_legale
+  "description" .descrizione
+  "url" site.Home.Permalink
+  "image" .immagine
+  "logo" (absURL "img/apple-touch-icon.png")
+  "telephone" (printf "+%s" $c.whatsapp.numero)
+  "email" $c.email
+  "hasMap" $c.mappa_link
+  "sameAs" $social
+  "address" (dict
+    "@type" "PostalAddress"
+    "streetAddress" $c.indirizzo.via
+    "postalCode" $c.indirizzo.cap
+    "addressLocality" $c.indirizzo.citta
+    "addressRegion" $c.indirizzo.provincia
+    "addressCountry" "IT")
+}}
+<script type="application/ld+json">{{ $d | jsonify | safeJS }}</script>
