@@ -1,16 +1,18 @@
-<section class="hero" id="hero">
-  <img class="hero__bg" id="hero-bg" src="{{ "img/hero.webp" | relURL }}" alt="">
-  <div class="hero__scrim"></div>
-  <p class="hero__subtitle">{{ .Params.hero_sottotitolo }}</p>
-  <div class="hero__content">
-    <h1 class="hero__title">{{ .Params.hero_titolo }}</h1>
-    <div class="hero__cta">
-      {{ with .Params.hero_cta_primaria }}
-        <a href="{{ .link }}" class="btn btn--primary"{{ if eq .tipo "esterno" }} target="_blank" rel="noopener"{{ end }}>{{ .testo }}</a>
-      {{ end }}
-      {{ with .Params.hero_cta_secondaria }}
-        <a href="{{ .link }}" class="btn btn--outline"{{ if eq .tipo "esterno" }} target="_blank" rel="noopener"{{ end }}>{{ .testo }}</a>
-      {{ end }}
+<section class="hero">
+  <div class="hero__testo">
+    <p class="hero__luogo">{{ .Params.hero_luogo }}</p>
+    <h1 class="hero__titolo">{{ .Params.hero_titolo }}</h1>
+    <p class="hero__sottotitolo">{{ .Params.hero_sottotitolo }}</p>
+    <div class="azioni azioni--centro">
+      <a href="{{ relURL "corsi/" }}" class="btn btn--primario">Scopri i nostri corsi</a>
+      <a href="{{ partial "whatsapp-url.html" "" }}" class="btn btn--contorno-chiaro" target="_blank" rel="noopener">{{ partial "components/icona.html" "whatsapp" }}Contattaci su WhatsApp</a>
     </div>
   </div>
+  {{ partial "components/foto.html" (dict
+    "src" "spettacolo.webp"
+    "alt" "Bambine in tutù oro e bianco sul palco, durante uno spettacolo della scuola"
+    "larghezze" (slice 800 1200 1600 2200)
+    "sizes" "(max-width: 700px) 190vw, 100vw"
+    "classe" "hero__foto"
+    "subito" true) }}
 </section>

@@ -1,0 +1,23 @@
+# Le quattro categorie in home. L'elenco dei corsi sotto ogni titolo è ricavato
+# da data/corsi.yaml in base alle "fasce" indicate qui.
+# Per usare una foto al posto del disegno: "immagine" e "immagine_alt".
+- nome: "Prima infanzia"
+  descrizione: "Movimento e gioco per i più piccoli, anche insieme al genitore."
+  fasce: [prima-infanzia]
+  immagine: "spettacolo-piccole.webp"
+  immagine_alt: "Quattro bambine in tutù oro e bianco sul palco durante uno spettacolo"
+
+- nome: "Bambini e ragazzi"
+  descrizione: "Dalla danza classica al reggaeton, con livelli divisi per età."
+  fasce: [bambini, ragazzi]
+  traccia: classica
+
+- nome: "Adulti"
+  descrizione: "Classico e moderno con livelli dedicati, caraibici e balli di gruppo."
+  fasce: [adulti]
+  traccia: caraibici
+
+- nome: "Benessere"
+  descrizione: "Pilates clinico a cura di una fisioterapista."
+  fasce: [benessere]
+  traccia: pilates

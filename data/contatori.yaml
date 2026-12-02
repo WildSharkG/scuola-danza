@@ -1,5 +1,8 @@
-# Numeri mostrati nella sezione "Chi siamo". Aggiornali a mano,
-# non vengono calcolati automaticamente da nessun altro file.
-anni_esperienza: 14
-rinnovo_iscrizioni: 100
-allievi_felici: 100
+# Numeri mostrati in "Perché scegliere noi". Si aggiornano a mano:
+# sono testo semplice, scritti esattamente come devono apparire.
+- valore: "14+"
+  etichetta: "anni di esperienza"
+- valore: "100%"
+  etichetta: "rinnovo iscrizioni"
+- valore: "100%"
+  etichetta: "allievi felici"

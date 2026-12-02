@@ -1,9 +1,7 @@
 ---
-tipo: "chisiamo"
-nav_label: "Chi siamo"
-eyebrow: "CHI SIAMO"
-titolo: "Perché scegliere noi"
-ordine: 4
+tipo: "scuola"
+titolo: "La scuola"
+ordine: 5
 attivo: true
 build:
   render: never

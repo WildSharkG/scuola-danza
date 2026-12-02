@@ -1,0 +1,20 @@
+<section class="section section--notte" id="perche" aria-labelledby="titolo-perche">
+  <div class="section__inner perche">
+    <div>
+      {{ partial "section-header.html" . }}
+      <dl class="numeri">
+        {{ range hugo.Data.contatori }}
+        <div><dt>{{ .etichetta }}</dt><dd>{{ .valore }}</dd></div>
+        {{ end }}
+      </dl>
+    </div>
+    <ul class="punti" data-reveal>
+      {{ range hugo.Data.punti_forza }}
+      <li>
+        <h3>{{ .titolo }}</h3>
+        <p>{{ .testo }}</p>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>

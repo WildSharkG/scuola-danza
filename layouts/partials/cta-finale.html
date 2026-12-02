@@ -1,0 +1,11 @@
+<section class="section section--notte cta-finale" aria-labelledby="titolo-cta">
+  <div class="section__inner">
+    {{ partial "components/traccia.html" "classica" }}
+    <h2 class="section-header__title" id="titolo-cta">Il tuo prossimo passo comincia qui.</h2>
+    <p class="section-header__text">Vieni a conoscere la nostra scuola e scopri il percorso più adatto a te.</p>
+    <div class="azioni azioni--centro">
+      <a class="btn btn--primario" href="{{ partial "whatsapp-url.html" "" }}" target="_blank" rel="noopener">{{ partial "components/icona.html" "whatsapp" }}Contattaci su WhatsApp</a>
+      <a class="btn btn--contorno-chiaro" href="mailto:{{ hugo.Data.contatti.email }}?subject=Richiesta%20di%20informazioni%20sui%20corsi">{{ partial "components/icona.html" "mail" }}Richiedi informazioni</a>
+    </div>
+  </div>
+</section>

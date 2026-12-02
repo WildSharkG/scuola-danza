@@ -1,9 +1,19 @@
-<div class="mappa-card" data-reveal>
-  <iframe src="{{ hugo.Data.contatti.mappa_embed_src }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mappa della sede"></iframe>
-  <div class="mappa-card__footer">
-    <div class="mappa-card__indirizzo">{{ hugo.Data.contatti.indirizzo }}</div>
-    {{ with hugo.Data.contatti.video_indicazioni }}
-    <a href="{{ . }}" class="mappa-card__video-link" target="_blank" rel="noopener">Come arrivare (video su Instagram) &rarr;</a>
-    {{ end }}
+{{/* La mappa di Google si carica solo su richiesta: prima del clic nessun dato
+     del visitatore arriva a Google. Senza JavaScript resta il link. */}}
+{{ $c := hugo.Data.contatti }}
+<div class="sede">
+  <div class="sede__mappa" data-mappa="{{ $c.mappa_embed_src }}">
+    {{ partial "components/icona.html" "luogo" }}
+    <button type="button" class="btn btn--primario" data-mappa-apri hidden>Mostra la mappa</button>
+    <p class="sede__nota" data-mappa-nota hidden>La mappa è un servizio di Google, che riceverà il tuo indirizzo IP.</p>
+  </div>
+  <div class="sede__testo">
+    <h3>Dove siamo</h3>
+    <address>{{ $c.indirizzo.via }}<br>{{ $c.indirizzo.cap }} {{ $c.indirizzo.citta }} ({{ $c.indirizzo.provincia }})</address>
+    {{ with $c.orari_segreteria }}<p><strong>Segreteria:</strong> {{ . }}</p>{{ end }}
+    <p class="sede__link">
+      <a href="{{ $c.mappa_link }}" target="_blank" rel="noopener">Apri in Google Maps</a>
+      {{ with $c.video_indicazioni }}<a href="{{ . }}" target="_blank" rel="noopener">Video: come arrivare</a>{{ end }}
+    </p>
   </div>
 </div>

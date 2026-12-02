@@ -1,13 +1,7 @@
 ---
-title: "A un passo dal sogno - Centro Studi Danza"
-hero_titolo: ""
-hero_sottotitolo: "Danza classica, danza moderna, reggaeton, caraibici. Danzatricità. Pilates.\nClassi per bambini e adulti, nel 🩵 di Turi."
-hero_cta_primaria:
-  testo: "Scopri i corsi"
-  link: "#corsi"
-  tipo: "ancora"
-hero_cta_secondaria:
-  testo: "Scrivici su WhatsApp"
-  link: "https://wa.me/393773561787?text=Ciao%20vorrei%20informazioni%20sui%20corsi"
-  tipo: "esterno"
+title: "A un passo dal sogno | Scuola di danza a Turi"
+description: "Scopri A un passo dal sogno, il Centro Studi Danza di Turi (BA): danza classica e moderna, Danzatricità, caraibici e Pilates per bambini, ragazzi e adulti."
+hero_luogo: "Centro Studi Danza a Turi (BA)"
+hero_titolo: "Ogni sogno comincia con un passo."
+hero_sottotitolo: "Danza, movimento e passione per tutte le età. Un luogo dove crescere, esprimersi e condividere emozioni."
 ---

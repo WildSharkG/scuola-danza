@@ -1,0 +1,34 @@
+<section class="section section--bianca" id="scuola" aria-labelledby="titolo-scuola">
+  <div class="section__inner">
+    {{ partial "section-header.html" . }}
+
+    {{ with hugo.Data.insegnanti }}
+    <h3 class="sottotitolo">Chi insegna</h3>
+    <ul class="insegnanti">
+      {{ range . }}
+      <li class="insegnante">
+        {{ with .immagine }}{{ partial "components/foto.html" (dict "src" . "alt" "" "larghezze" (slice 400 700) "sizes" "(max-width: 599px) 92vw, 340px" "classe" "insegnante__foto") }}{{ end }}
+        <h4>{{ .nome }}</h4>
+        {{ with .ruolo }}<p class="insegnante__ruolo">{{ . }}</p>{{ end }}
+        {{ with .discipline }}<p>{{ . }}</p>{{ end }}
+        {{ with .qualifiche }}<p>{{ . }}</p>{{ end }}
+        {{ with .bio }}<p>{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+
+    {{ partial "components/certificazioni.html" . }}
+
+    {{ $foto := resources.Match "img/galleria/*.{jpg,jpeg,png,webp}" }}
+    {{ with $foto }}
+    <h3 class="sottotitolo">Saggi, spettacoli e prove</h3>
+    <ul class="galleria">
+      {{ range . }}
+      {{ $alt := path.BaseName .Name | replaceRE "^[0-9]+[-_]*" "" }}
+      <li>{{ partial "components/foto.html" (dict "risorsa" . "alt" (humanize (replace $alt "-" " ")) "larghezze" (slice 400 700 1000) "sizes" "(max-width: 599px) 92vw, 360px") }}</li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</section>

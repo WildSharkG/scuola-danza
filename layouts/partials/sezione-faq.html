@@ -1,0 +1,14 @@
+<section class="section section--bianca" id="faq" aria-labelledby="titolo-faq">
+  <div class="section__inner faq">
+    {{ partial "section-header.html" . }}
+    <div>
+      {{ range hugo.Data.faq }}
+      <details class="dettagli dettagli--faq">
+        <summary>{{ .domanda }}</summary>
+        {{/* I link "corsi/..." diventano relativi alla radice del sito. */}}
+        <p>{{ replace .risposta "](corsi/" (printf "](%s" (relURL "corsi/")) | markdownify }}</p>
+      </details>
+      {{ end }}
+    </div>
+  </div>
+</section>

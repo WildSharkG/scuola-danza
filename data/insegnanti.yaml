@@ -1,0 +1,10 @@
+# Profili degli insegnanti. Finché l'elenco è vuoto, sul sito non appare nulla.
+# Per aggiungerne uno, cancella "[]" in fondo e scrivi (solo "nome" è obbligatorio):
+#
+# - nome: "Nome Cognome"
+#   ruolo: "Direttrice artistica"
+#   discipline: "Danza classica, danza moderna"
+#   qualifiche: "..."
+#   bio: "..."
+#   immagine: "nome-cognome.jpg"    # file in assets/img/foto/
+[]
