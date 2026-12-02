@@ -1,0 +1,7 @@
+Loghi delle certificazioni. Formati accettati: png, jpg, webp.
+
+Per aggiungerne uno:
+  1. metti il file in una di queste cartelle;
+  2. aggiungi una voce in data/certificazioni.yaml con nome e percorso del logo.
+
+Hugo lo ridimensiona e lo converte da solo. Questo file non viene pubblicato.

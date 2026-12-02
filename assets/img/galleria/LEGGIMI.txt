@@ -1,0 +1,9 @@
+Galleria di saggi, spettacoli e prove, mostrata nella sezione "La scuola".
+Finché qui non ci sono foto, la galleria non appare.
+
+Metti qui le foto (jpg, png o webp): l'ordine è alfabetico. Il nome del file
+diventa la descrizione per chi non vede l'immagine, quindi usa nomi chiari:
+  01-prove-in-sala-prima-del-saggio.jpg
+
+Pubblica solo foto di cui la scuola ha i diritti e le liberatorie,
+in particolare quando ci sono minori. Questo file non viene pubblicato.
