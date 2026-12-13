@@ -8,11 +8,15 @@
   <title>{{ $titolo }}</title>
   <meta name="description" content="{{ $descrizione }}">
 
-  {{/* Baseline di sicurezza indipendente dall'hosting (GitHub Pages non
-       permette header HTTP propri). Conseguenza pratica: niente stili o
-       script scritti dentro l'HTML, solo file. Gli altri header sono pronti
-       in static/_headers e static/web.config per un eventuale altro host. */}}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  {{/* Content Security Policy nel <meta>: GitHub Pages non permette header
+       HTTP propri. Tutto è negato tranne ciò che serve davvero (default-src
+       'none'). Conseguenze pratiche:
+       - niente stili o script scritti dentro l'HTML, solo file;
+       - niente innerHTML e simili nel JavaScript (Trusted Types);
+       - l'unico contenuto esterno ammesso è la mappa di Google.
+       frame-ancestors non si può impostare da <meta>: vedi deploy/ per gli
+       header completi in caso di altro hosting. Tenere allineate le tre copie. */}}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src https://www.google.com/maps/embed; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#18253A">
 

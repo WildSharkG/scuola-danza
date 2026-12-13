@@ -7,6 +7,8 @@ defaultContentLanguage = "it"
 title = "A un passo dal sogno"
 
 enableRobotsTXT = true
+# Non dichiarare nella pagina il generatore e la sua versione (CLAUDE.md A05).
+disableHugoGeneratorInject = true
 disableKinds = ["RSS", "taxonomy", "term"]
 
 # Nessun analytics/tracker per scelta di progetto: restiamo leggeri e senza cookie banner.
@@ -16,6 +18,11 @@ disableKinds = ["RSS", "taxonomy", "term"]
 
 [params]
   descrizione = "A un passo dal sogno, Centro Studi Danza a Turi (BA). Corsi di danza, movimento e benessere per bambini, ragazzi e adulti."
+
+# Il Markdown dei contenuti non può contenere HTML grezzo né link pericolosi
+# (javascript:, data:): è già il comportamento predefinito, qui reso esplicito.
+[markup.goldmark.renderer]
+  unsafe = false
 
 [imaging]
   quality = 78
