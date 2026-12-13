@@ -1,0 +1,49 @@
+{{/* Validazione dei dati in data/*.yaml (CLAUDE.md §4: allowlist, fail securely).
+     Se un valore non è nel formato atteso la build si ferma con un messaggio
+     che dice cosa correggere, invece di pubblicare un sito sbagliato. */}}
+{{ $https := "^https://[^\\s\"'<>]+$" }}
+
+{{ $c := hugo.Data.contatti }}
+{{ if not (findRE `^[^@\s]+@[^@\s]+\.[a-z]{2,}$` $c.email) }}{{ errorf "data/contatti.yaml: email non valida: %q" $c.email }}{{ end }}
+{{ if not (findRE `^[0-9]{8,15}$` $c.whatsapp.numero) }}{{ errorf "data/contatti.yaml: whatsapp.numero deve contenere solo cifre, con il prefisso internazionale (es. 39...)" }}{{ end }}
+{{ if not (findRE `^[0-9 ]{6,20}$` $c.telefono) }}{{ errorf "data/contatti.yaml: telefono deve contenere solo cifre e spazi" }}{{ end }}
+{{ if not (hasPrefix $c.mappa_embed_src "https://www.google.com/maps/embed?") }}{{ errorf "data/contatti.yaml: mappa_embed_src deve iniziare con https://www.google.com/maps/embed?" }}{{ end }}
+{{ range $nome, $url := dict "social.instagram" $c.social.instagram "social.facebook" $c.social.facebook "mappa_link" $c.mappa_link "video_indicazioni" $c.video_indicazioni }}
+  {{ if and $url (not (findRE $https $url)) }}{{ errorf "data/contatti.yaml: %s deve essere un indirizzo https:// completo" $nome }}{{ end }}
+{{ end }}
+
+{{ $fasce := slice }}
+{{ range hugo.Data.fasce }}{{ $fasce = $fasce | append .id }}{{ end }}
+
+{{ $ids := slice }}
+{{ range hugo.Data.corsi }}
+  {{ $corso := . }}
+  {{ if not (findRE `^[a-z0-9]+(-[a-z0-9]+)*$` (string .id)) }}{{ errorf "data/corsi.yaml: id %q non valido (solo lettere minuscole, numeri e trattini)" .id }}{{ end }}
+  {{ if in $ids .id }}{{ errorf "data/corsi.yaml: id %q usato due volte" .id }}{{ end }}
+  {{ $ids = $ids | append .id }}
+  {{ range .fasce }}{{ if not (in $fasce .) }}{{ errorf "data/corsi.yaml, corso %q: fascia %q inesistente (vedi data/fasce.yaml)" $corso.id . }}{{ end }}{{ end }}
+  {{ range .livelli }}
+    {{ range .fasce }}{{ if not (in $fasce .) }}{{ errorf "data/corsi.yaml, corso %q: fascia %q inesistente (vedi data/fasce.yaml)" $corso.id . }}{{ end }}{{ end }}
+    {{ with .volte }}{{ if not (findRE `^[1-7]$` (printf "%v" .)) }}{{ errorf "data/corsi.yaml, corso %q: volte deve essere un numero da 1 a 7" $corso.id }}{{ end }}{{ end }}
+  {{ end }}
+  {{ with .volte }}{{ if not (findRE `^[1-7]$` (printf "%v" .)) }}{{ errorf "data/corsi.yaml, corso %q: volte deve essere un numero da 1 a 7" $corso.id }}{{ end }}{{ end }}
+  {{ with .link }}{{ if not (findRE $https .url) }}{{ errorf "data/corsi.yaml, corso %q: link.url deve essere un indirizzo https:// completo" $corso.id }}{{ end }}{{ end }}
+{{ end }}
+
+{{ range hugo.Data.categorie }}
+  {{ $cat := . }}
+  {{ range .fasce }}{{ if not (in $fasce .) }}{{ errorf "data/categorie.yaml, %q: fascia %q inesistente" $cat.nome . }}{{ end }}{{ end }}
+{{ end }}
+
+{{ range hugo.Data.certificazioni }}
+  {{ range .voci }}
+    {{ if and .link (not (findRE $https .link)) }}{{ errorf "data/certificazioni.yaml, %q: link deve essere un indirizzo https:// completo" .nome }}{{ end }}
+  {{ end }}
+{{ end }}
+
+{{ range hugo.Data.faq }}
+  {{ range findRESubmatch `\]\(([^)\s]*)` .risposta }}
+    {{ $u := index . 1 }}
+    {{ if not (or (findRE $https $u) (findRE `^(#|corsi/)[a-z0-9#/-]*$` $u)) }}{{ errorf "data/faq.yaml: link %q non ammesso (usa https://..., corsi/... o #sezione)" $u }}{{ end }}
+  {{ end }}
+{{ end }}

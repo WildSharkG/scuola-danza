@@ -62,6 +62,7 @@ Ogni push sul branch `main` pubblica il sito su GitHub Pages. Se la build fallis
 
 ## Regole tecniche
 
-- La Content Security Policy in `layouts/partials/head.html` blocca stili e script scritti dentro l'HTML. Usa `assets/css/main.css` e `assets/js/main.js`.
+- La Content Security Policy in `layouts/partials/head.html` blocca stili e script scritti dentro l'HTML, e `innerHTML` nel JavaScript. Usa `assets/css/main.css`, `assets/js/main.js` e `textContent`.
+- La build controlla i dati: indirizzi solo `https://`, fasce esistenti, `id` dei corsi unici, numero WhatsApp di sole cifre. Se si ferma, il messaggio dice quale file e quale voce correggere.
 - Il sito vive nella sottocartella `/scuola-danza/`. Nei template i link interni passano da `relURL` o da `link-interno.html`.
 - Se cambia il dominio, aggiorna `baseURL` in `hugo.toml`.

@@ -16,7 +16,7 @@
       <h2>Contatti</h2>
       <ul>
         <li><a href="tel:+{{ $c.whatsapp.numero }}">{{ $c.telefono }}</a></li>
-        <li><a class="contatto__email" href="mailto:{{ $c.email }}">{{ replace $c.email "@" "<wbr>@" | safeHTML }}</a></li>
+        <li><a class="contatto__email" href="mailto:{{ $c.email }}">{{ partial "components/email.html" $c.email }}</a></li>
         <li><a href="{{ $c.mappa_link }}" target="_blank" rel="noopener">{{ $c.indirizzo.via }}, {{ $c.indirizzo.citta }} ({{ $c.indirizzo.provincia }})</a></li>
         {{ with $c.social.instagram }}<li><a href="{{ . }}" target="_blank" rel="noopener">Instagram</a></li>{{ end }}
         {{ with $c.social.facebook }}<li><a href="{{ . }}" target="_blank" rel="noopener">Facebook</a></li>{{ end }}

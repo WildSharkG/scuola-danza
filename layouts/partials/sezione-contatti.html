@@ -19,7 +19,7 @@
         <li>
           <a class="contatto" href="mailto:{{ $c.email }}">
             {{ partial "components/icona.html" "mail" }}
-            <span><strong>Email</strong><span class="contatto__email">{{ replace $c.email "@" "<wbr>@" | safeHTML }}</span></span>
+            <span><strong>Email</strong><span class="contatto__email">{{ partial "components/email.html" $c.email }}</span></span>
           </a>
         </li>
         {{ with $c.social.instagram }}
