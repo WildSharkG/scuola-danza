@@ -112,17 +112,30 @@
     applica(fasciaDaUrl());
   }
 
-  /* ---------- Mappa su richiesta ---------- */
+  /* ---------- Mappa su richiesta ----------
+     Si carica solo un indirizzo di incorporamento di Google Maps (allowlist):
+     con qualunque altro valore resta il link "Apri in Google Maps". */
   var mappa = document.querySelector("[data-mappa]");
-  if (mappa) {
+  var mappaValida = function (indirizzo) {
+    try {
+      var u = new URL(indirizzo);
+      return u.origin === "https://www.google.com" && u.pathname === "/maps/embed";
+    } catch (e) {
+      return false;
+    }
+  };
+  if (mappa && mappaValida(mappa.dataset.mappa)) {
     var apri = mappa.querySelector("[data-mappa-apri]");
     apri.hidden = false;
     mappa.querySelector("[data-mappa-nota]").hidden = false;
     apri.addEventListener("click", function () {
       var iframe = document.createElement("iframe");
-      iframe.src = mappa.dataset.mappa;
+      // La mappa non può navigare la pagina né inviare moduli; può aprire
+      // Google Maps in una nuova scheda. Il referrer è solo l'origine del sito.
+      iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
       iframe.title = "Mappa della sede";
-      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.src = mappa.dataset.mappa;
       iframe.tabIndex = 0;
       mappa.replaceChildren(iframe);
       iframe.focus();
