@@ -1,0 +1,13 @@
+# Aggiornamenti automatici delle GitHub Actions (CLAUDE.md A06 e §11).
+# Dependabot apre una pull request quando esce una nuova versione e
+# aggiorna lo SHA fissato nei workflow. Hugo non è coperto: la sua
+# versione e la sua impronta si aggiornano a mano in deploy.yml.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
