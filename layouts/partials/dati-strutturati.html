@@ -3,6 +3,8 @@
 {{ $c := hugo.Data.contatti }}
 {{ $social := slice }}
 {{ range slice $c.social.instagram $c.social.facebook }}{{ with . }}{{ $social = $social | append . }}{{ end }}{{ end }}
+{{ $fondatrice := "" }}
+{{ range first 1 (where (where hugo.Data.insegnanti "visibile" true) "direzione" true) }}{{ $fondatrice = .nome }}{{ end }}
 {{ $d := dict
   "@context" "https://schema.org"
   "@type" "SportsActivityLocation"
@@ -17,6 +19,7 @@
   "email" $c.email
   "hasMap" $c.mappa_link
   "sameAs" $social
+  "foundingDate" "2025-09-02"
   "address" (dict
     "@type" "PostalAddress"
     "streetAddress" $c.indirizzo.via
@@ -25,4 +28,5 @@
     "addressRegion" $c.indirizzo.provincia
     "addressCountry" "IT")
 }}
+{{ with $fondatrice }}{{ $d = merge $d (dict "founder" (dict "@type" "Person" "name" .)) }}{{ end }}
 <script type="application/ld+json">{{ $d | jsonify | safeJS }}</script>
