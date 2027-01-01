@@ -13,9 +13,9 @@
   traccia: classica
 
 - nome: "Adulti"
-  descrizione: "Classico e moderno con livelli dedicati, caraibici e balli di gruppo."
+  descrizione: "Classico e moderno con livelli dedicati, balli di gruppo e Pilates."
   fasce: [adulti]
-  traccia: caraibici
+  traccia: gruppo
 
 - nome: "Benessere"
   descrizione: "Pilates clinico a cura di una fisioterapista."
