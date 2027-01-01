@@ -35,10 +35,13 @@
     - nome: "In autonomia"
       fasce: [prima-infanzia]
     - nome: "In lingua straniera"
-      fasce: [prima-infanzia]
+      eta: "Anche per i più grandi"
+      fasce: [prima-infanzia, bambini]
     - nome: "In inclusione"
-      fasce: [prima-infanzia]
+      eta: "Anche per i più grandi"
+      fasce: [prima-infanzia, bambini]
     - nome: "In anzianità"
+      eta: "Over"
       fasce: [adulti]
   link:
     testo: "Il metodo su danzatricita.it"
@@ -115,8 +118,8 @@
 
 - id: reggaeton
   nome: "Reggaeton"
-  eta: "Dai 10 anni"
-  fasce: [bambini, ragazzi, adulti]
+  eta: "Dagli 8 anni"
+  fasce: [bambini, ragazzi]
   volte: 1
   traccia: reggaeton
   ordine: 6
@@ -124,8 +127,8 @@
 
 - id: caraibici
   nome: "Caraibici"
-  eta: "Dagli 8 anni"
-  fasce: [bambini, ragazzi, adulti]
+  eta: "Dai 5 anni"
+  fasce: [bambini, ragazzi]
   volte: 1
   traccia: caraibici
   ordine: 7
@@ -142,6 +145,7 @@
 
 - id: pilates
   nome: "Pilates"
+  eta: "Consigliato agli adulti"
   descrizione: "Pilates clinico a cura di una fisioterapista."
   fasce: [adulti, benessere]
   volte: 2

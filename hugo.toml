@@ -48,7 +48,7 @@ disableKinds = ["RSS", "taxonomy", "term"]
     name = "La scuola"
     weight = 4
     [menus.main.params]
-      dest = "#scuola"
+      dest = "scuola/"
   [[menus.main]]
     name = "Recensioni"
     weight = 5

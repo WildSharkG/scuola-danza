@@ -12,6 +12,7 @@ I testi e i dati stanno in `data/` e `content/`. Per gli aggiornamenti normali n
 | Recensioni | `data/recensioni.yaml` |
 | Domande frequenti | `data/faq.yaml` |
 | "Perché scegliere noi" | `data/punti_forza.yaml` e `data/contatori.yaml` |
+| Pagina "La scuola": storia, nome, valori | `content/scuola.md` |
 | Insegnanti e direttrice artistica | `data/insegnanti.yaml` |
 | Certificazioni | `data/certificazioni.yaml` |
 | Testi della hero | `content/_index.md` |
@@ -34,14 +35,20 @@ I campi che non conosci si tolgono: il sito non mostra nulla al loro posto, oppu
 
 Se aggiungi o togli un corso, aggiorna anche la prima risposta in `data/faq.yaml`.
 
+## Insegnanti
+
+Un profilo in `data/insegnanti.yaml` appare nella pagina "La scuola" solo con `visibile: true`. Aggiungilo quando la persona ha dato il consenso: il file è pubblico su GitHub anche per i profili nascosti.
+
+Gli anni di insegnamento sono scritti a mano in `data/contatori.yaml` e nella `bio` della direttrice: aggiornali insieme.
+
 ## Fotografie
 
 Metti l'originale in `assets/img/foto/`. Hugo crea da solo le versioni leggere, quindi non serve ridimensionarlo.
 
 - **Foto di un corso:** in `data/corsi.yaml` aggiungi `immagine: "nome-file.jpg"` e `immagine_alt: "Descrizione della foto"`. La foto sostituisce il disegno.
 - **Foto di una categoria:** gli stessi due campi in `data/categorie.yaml`.
-- **Foto di un insegnante:** il campo `immagine` in `data/insegnanti.yaml`.
-- **Galleria di saggi e spettacoli:** metti i file in `assets/img/galleria/`. La galleria appare da sola.
+- **Foto di un insegnante o della direttrice:** il campo `immagine` in `data/insegnanti.yaml`.
+- **Galleria di saggi e spettacoli:** metti i file in `assets/img/galleria/`. La galleria appare da sola nella pagina "La scuola".
 - **Foto della hero:** sostituisci `assets/img/foto/spettacolo.webp` con una foto orizzontale con la parte alta scura, perché lì sfuma nello sfondo.
 
 Pubblica solo foto di cui la scuola ha i diritti e le liberatorie, in particolare per i minori. Il repository è pubblico: anche gli originali sono visibili.

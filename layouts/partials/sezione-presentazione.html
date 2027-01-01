@@ -2,7 +2,7 @@
   <div class="section__inner presentazione">
     <div class="presentazione__testo" data-reveal>
       {{ partial "section-header.html" . }}
-      <a class="link-freccia" href="#scuola">Conosci la scuola {{ partial "components/icona.html" "freccia" }}</a>
+      <a class="link-freccia" href="{{ relURL "scuola/" }}">Conosci la scuola {{ partial "components/icona.html" "freccia" }}</a>
     </div>
     {{ partial "components/foto.html" (dict
       "src" "spettacolo-dettaglio.webp"
