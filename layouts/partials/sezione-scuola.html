@@ -1,0 +1,13 @@
+{{/* Riassunto in home: storia, insegnanti e galleria sono nella pagina La scuola. */}}
+<section class="section section--bianca" id="scuola" aria-labelledby="titolo-scuola">
+  <div class="section__inner">
+    {{ partial "section-header.html" . }}
+    <div class="scuola__link">
+      <a class="btn btn--contorno" href="{{ relURL "scuola/" }}">Conosci la scuola</a>
+      {{ range first 1 (where (where hugo.Data.insegnanti "visibile" true) "direzione" true) }}
+      <a class="link-freccia" href="{{ relURL "scuola/" }}#direttrice">{{ .nome }}, {{ lower .ruolo }} {{ partial "components/icona.html" "freccia" }}</a>
+      {{ end }}
+    </div>
+    {{ partial "components/certificazioni.html" . }}
+  </div>
+</section>

@@ -1,0 +1,5 @@
+<nav class="barra-mobile" aria-label="Azioni rapide">
+  {{ if eq .Layout "corsi" }}<a class="btn btn--contorno-chiaro" href="#frequenza">Frequenza</a>
+  {{ else }}<a class="btn btn--contorno-chiaro" href="{{ relURL "corsi/" }}">I corsi</a>{{ end }}
+  <a class="btn btn--primario" href="{{ partial "whatsapp-url.html" "" }}" target="_blank" rel="noopener">{{ partial "components/icona.html" "whatsapp" }}WhatsApp</a>
+</nav>

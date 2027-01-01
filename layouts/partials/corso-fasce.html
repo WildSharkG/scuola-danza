@@ -1,0 +1,4 @@
+{{/* Fasce di un corso: le sue più quelle dei livelli, senza doppioni. */}}
+{{ $f := .fasce | default slice }}
+{{ range .livelli }}{{ $f = $f | append (.fasce | default slice) }}{{ end }}
+{{ return uniq $f }}

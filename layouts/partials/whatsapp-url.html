@@ -1,0 +1,5 @@
+{{/* URL WhatsApp con messaggio precompilato. Con una stringa vuota usa il
+     messaggio generale di data/contatti.yaml. */}}
+{{ $w := hugo.Data.contatti.whatsapp }}
+{{ $testo := . | default $w.messaggio }}
+{{ return printf "https://wa.me/%s?text=%s" $w.numero (replace (urlquery $testo) "+" "%20") }}

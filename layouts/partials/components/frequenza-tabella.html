@@ -1,0 +1,28 @@
+{{/* Una riga per corso; se i livelli hanno ciascuno la propria frequenza, una riga per livello. */}}
+{{ $righe := slice }}
+{{ range . }}
+  {{ $corso := . }}
+  {{ $conVolte := where (.livelli | default slice) "volte" "ne" nil }}
+  {{ if $conVolte }}
+    {{ range $conVolte }}
+      {{ $righe = $righe | append (dict "id" $corso.id "nome" .nome "padre" $corso.nome "eta" .eta "volte" .volte "orari" .orari "fasce" .fasce) }}
+    {{ end }}
+  {{ else }}
+    {{ $righe = $righe | append (dict "id" .id "nome" .nome "padre" "" "eta" .eta "volte" .volte "orari" .orari "fasce" (partial "corso-fasce.html" .)) }}
+  {{ end }}
+{{ end }}
+<table class="frequenza">
+  <caption class="nascosto">Frequenza settimanale dei corsi</caption>
+  <thead>
+    <tr><th scope="col">Corso</th><th scope="col">Età</th><th scope="col">Frequenza</th></tr>
+  </thead>
+  <tbody>
+    {{ range $righe }}
+    <tr data-fasce="{{ delimit .fasce " " }}">
+      <th scope="row"><a href="#{{ .id }}">{{ .nome }}</a>{{ with .padre }}<span class="frequenza__padre">{{ . }}</span>{{ end }}</th>
+      <td>{{ with .eta }}{{ . }}{{ else }}<span class="frequenza__vuoto">Chiedi alla scuola</span>{{ end }}</td>
+      <td>{{ with .volte }}{{ partial "volte.html" . }}{{ else }}<span class="frequenza__vuoto">Chiedi alla scuola</span>{{ end }}{{ with .orari }}<span class="frequenza__padre">{{ . }}</span>{{ end }}</td>
+    </tr>
+    {{ end }}
+  </tbody>
+</table>

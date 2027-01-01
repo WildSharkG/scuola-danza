@@ -1,0 +1,12 @@
+# Fasce usate dai filtri della pagina Corsi. L'ordine qui è l'ordine dei pulsanti.
+# "id" è il codice da scrivere nel campo "fasce" di data/corsi.yaml.
+- id: prima-infanzia
+  nome: "Prima infanzia"
+- id: bambini
+  nome: "Bambini"
+- id: ragazzi
+  nome: "Ragazzi"
+- id: adulti
+  nome: "Adulti"
+- id: benessere
+  nome: "Benessere"

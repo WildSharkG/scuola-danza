@@ -1,0 +1,39 @@
+# Profili degli insegnanti, mostrati nella pagina La scuola.
+#
+# Campi ("nome" e "visibile" sono obbligatori; quelli assenti non compaiono):
+#   nome        - nome e cognome
+#   visibile    - true per pubblicare il profilo. Senza questo campo resta nascosto.
+#   direzione   - true solo per la direttrice artistica: sezione ampia invece della scheda
+#   ruolo       - es. "Direttrice artistica"
+#   discipline  - es. "Danza classica, danza moderna"
+#   qualifiche  - elenco, una voce per riga
+#   bio         - testo libero; una riga vuota separa i paragrafi
+#   immagine    - foto in assets/img/foto/, es. "nome-cognome.jpg"
+#
+# ATTENZIONE: questo file è pubblico su GitHub, anche per i profili nascosti.
+# Aggiungere una persona solo quando ha dato il consenso.
+
+- nome: "Maria Caterina Carenza"
+  visibile: true
+  direzione: true
+  ruolo: "Direttrice artistica"
+  qualifiche:
+    - "Insegnante di danza dal 2014"
+    - "Insegnante registrata della Royal Academy of Dance (diploma 2018)"
+    - "Conduttrice di Danzatricità® (2019)"
+    - "Insegnante di danza moderna con qualifica IDA"
+    - "Percorso per insegnanti di danza contemporanea Rambert Grades (in corso)"
+  bio: |
+    Io sono Maria Caterina Carenza, insegnante di danza dal 2014.
+
+    Ho cominciato a studiare danza quando avevo cinque anni, praticando danza classica, moderna e contemporanea. Ho sostenuto la maggior parte degli esami di livello RAD e partecipato ad innumerevoli stage con maestri di fama mondiale e nazionale.
+
+    Ho conseguito il Diploma come Insegnante Registrata della Royal Academy of Dance nel 2018 e come Conduttrice di Danzatricità® nel 2019. Sono insegnante di danza moderna con qualifica IDA e sto seguendo il percorso per insegnanti di danza contemporanea Rambert Grades.
+
+    In questi 13 anni ho accompagnato numerose classi nel loro percorso formativo, presentando gli allievi agli esami di livello, sempre superati con successo.
+
+    La mia formazione è continua. Non c'è mai un punto di arrivo, piuttosto un nuovo punto di partenza.
+
+    Non sono un'insegnante che ama improvvisare. Ciascuna lezione è studiata su obiettivi specifici e adeguata agli allievi che la frequentano. C'è metodo, ci sono regole e obiettivi da raggiungere, ma c'è anche una buona dose di fantasia e divertimento! C'è tanta passione, tanto affetto materno.
+
+    I percorsi sono strutturati in modo progressivo e rispettoso dell'età nonché della fase di sviluppo fisico e cognitivo degli allievi: non tutto si può fare subito. Vanno rispettati i tempi di apprendimento e di preparazione fisica, non vanno bruciate le tappe.

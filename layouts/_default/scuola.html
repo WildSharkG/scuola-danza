@@ -1,0 +1,92 @@
+{{ define "main" }}
+{{ $pagina := . }}
+{{/* Si pubblica solo chi ha "visibile: true" in data/insegnanti.yaml. */}}
+{{ $pubblicati := where hugo.Data.insegnanti "visibile" true }}
+{{ $direzione := where $pubblicati "direzione" true }}
+{{ $altri := where $pubblicati "direzione" "ne" true }}
+<section class="section section--testa">
+  <div class="section__inner">
+    <h1 class="titolo-pagina">{{ .Title }}</h1>
+    <div class="section-header__text">{{ .Content }}</div>
+  </div>
+</section>
+
+<section class="section section--stretta" aria-label="Storia e nome della scuola">
+  <div class="section__inner racconto">
+    {{ range .Params.storia }}
+    <div class="racconto__blocco">
+      <h2 class="section-header__title">{{ .titolo }}</h2>
+      <div class="prosa">{{ $pagina.RenderString (dict "display" "block") .testo }}</div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section section--lilla" aria-labelledby="titolo-valori">
+  <div class="section__inner">
+    <div class="section-header">
+      <h2 class="section-header__title" id="titolo-valori">{{ .Params.valori_titolo }}</h2>
+      <div class="section-header__text">{{ .RenderString (dict "display" "block") .Params.valori_testo }}</div>
+    </div>
+    <ul class="valori">
+      {{ range .Params.valori }}
+      <li><h3>{{ .nome }}</h3><p>{{ .testo }}</p></li>
+      {{ end }}
+    </ul>
+    <p class="valori__chiusura">{{ .Params.valori_chiusura }}</p>
+  </div>
+</section>
+
+{{ range first 1 $direzione }}
+<section class="section section--bianca" id="direttrice" aria-labelledby="titolo-direttrice">
+  <div class="section__inner direttrice">
+    <div class="direttrice__lato">
+      <h2 class="section-header__title" id="titolo-direttrice">{{ .nome }}</h2>
+      {{ with .ruolo }}<p class="insegnante__ruolo">{{ . }}</p>{{ end }}
+      {{ with .immagine }}{{ partial "components/foto.html" (dict "src" . "alt" "" "larghezze" (slice 400 700 1000) "sizes" "(max-width: 899px) 92vw, 440px" "classe" "insegnante__foto") }}{{ end }}
+      {{ with .qualifiche }}
+      <h3 class="direttrice__qualifiche">Formazione e qualifiche</h3>
+      <ul class="qualifiche">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ end }}
+    </div>
+    {{ with .bio }}<div class="prosa">{{ $pagina.RenderString (dict "display" "block") . }}</div>{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with $altri }}
+<section class="section" id="insegnanti" aria-labelledby="titolo-insegnanti">
+  <div class="section__inner">
+    <div class="section-header"><h2 class="section-header__title" id="titolo-insegnanti">Gli altri insegnanti</h2></div>
+    <ul class="insegnanti">
+      {{ range . }}
+      <li class="insegnante">
+        {{ with .immagine }}{{ partial "components/foto.html" (dict "src" . "alt" "" "larghezze" (slice 400 700) "sizes" "(max-width: 599px) 92vw, 340px" "classe" "insegnante__foto") }}{{ end }}
+        <h3>{{ .nome }}</h3>
+        {{ with .ruolo }}<p class="insegnante__ruolo">{{ . }}</p>{{ end }}
+        {{ with .discipline }}<p>{{ . }}</p>{{ end }}
+        {{ with .qualifiche }}<ul class="qualifiche">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{ with .bio }}<div class="prosa">{{ $pagina.RenderString (dict "display" "block") . }}</div>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+{{ with resources.Match "img/galleria/*.{jpg,jpeg,png,webp}" }}
+<section class="section" id="galleria" aria-labelledby="titolo-galleria">
+  <div class="section__inner">
+    <div class="section-header"><h2 class="section-header__title" id="titolo-galleria">Saggi, spettacoli e prove</h2></div>
+    <ul class="galleria">
+      {{ range . }}
+      {{ $alt := path.BaseName .Name | replaceRE "^[0-9]+[-_]*" "" }}
+      <li>{{ partial "components/foto.html" (dict "risorsa" . "alt" (humanize (replace $alt "-" " ")) "larghezze" (slice 400 700 1000) "sizes" "(max-width: 599px) 92vw, 360px") }}</li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+{{ partial "cta-finale.html" . }}
+{{ end }}

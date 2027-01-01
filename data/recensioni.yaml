@@ -1,12 +1,14 @@
 # Recensioni/testimonianze scritte a mano dalla scuola.
 # ordine: più basso = più a sinistra/in alto.
 # visibile: true/false per mostrare o nascondere una recensione.
+# in_evidenza: true mostra la recensione in grande, in apertura (una sola).
 # ruolo: facoltativo (lascia "" o cancella la riga per non mostrarlo,
 #        utile per recensioni firmate da un gruppo invece che da una persona).
 
 - nome: "Le mamme di ABC Danza"
   ruolo: ""
   testo: "Grazie Maestra Maria per aver accompagnato le nostre bambine in questo bellissimo percorso e averci insegnato quanto la nostra presenza e costanza sia per loro una guida ❤️"
+  in_evidenza: true
   ordine: 1
   visibile: true
 

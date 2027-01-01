@@ -1,0 +1,3 @@
+{{/* Indirizzo email con un punto di a capo prima della "@", per gli schermi
+     stretti. Le due parti restano escapate da Hugo: niente safeHTML. */ -}}
+{{ $parti := split . "@" }}{{ index $parti 0 }}<wbr>@{{ index $parti 1 }}

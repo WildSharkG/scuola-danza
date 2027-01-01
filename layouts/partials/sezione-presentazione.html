@@ -1,0 +1,14 @@
+<section class="section section--bianca" id="presentazione" aria-labelledby="titolo-presentazione">
+  <div class="section__inner presentazione">
+    <div class="presentazione__testo" data-reveal>
+      {{ partial "section-header.html" . }}
+      <a class="link-freccia" href="{{ relURL "scuola/" }}">Conosci la scuola {{ partial "components/icona.html" "freccia" }}</a>
+    </div>
+    {{ partial "components/foto.html" (dict
+      "src" "spettacolo-dettaglio.webp"
+      "alt" "Due bambine in tutù sedute sul palco con le braccia tese in avanti"
+      "larghezze" (slice 480 800 1200)
+      "sizes" "(max-width: 899px) 92vw, 560px"
+      "classe" "presentazione__foto") }}
+  </div>
+</section>

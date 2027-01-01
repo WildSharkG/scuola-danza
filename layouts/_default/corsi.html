@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $corsi := sort (where hugo.Data.corsi "visibile" true) "ordine" }}
+<section class="section section--testa">
+  <div class="section__inner">
+    <h1 class="titolo-pagina">{{ .Title }}</h1>
+    <div class="section-header__text">{{ .Content }}</div>
+  </div>
+</section>
+
+<div class="corsi-pagina" data-filtri>
+  <div class="filtri" id="catalogo">
+    <div class="filtri__inner" role="group" aria-label="Filtra i corsi per fascia">
+      <button type="button" class="filtro" data-fascia="" aria-pressed="true">Tutti</button>
+      {{ range hugo.Data.fasce }}
+      <button type="button" class="filtro" data-fascia="{{ .id }}" aria-pressed="false">{{ .nome }}</button>
+      {{ end }}
+    </div>
+  </div>
+
+  <section class="section section--stretta" aria-labelledby="titolo-catalogo">
+    <div class="section__inner">
+      <h2 class="nascosto" id="titolo-catalogo">Catalogo dei corsi</h2>
+      <p class="filtri__esito" role="status" data-esito></p>
+      <div class="corsi-grid">
+        {{ range $corsi }}{{ partial "components/corso-card.html" . }}{{ end }}
+      </div>
+      <p class="filtri__vuoto" data-vuoto hidden>Nessun corso in questa fascia, per ora. Scrivici: cerchiamo insieme il percorso adatto.</p>
+    </div>
+  </section>
+
+  <section class="section section--bianca" id="frequenza" aria-labelledby="titolo-frequenza">
+    <div class="section__inner">
+      <div class="section-header">
+        <h2 class="section-header__title" id="titolo-frequenza">{{ .Params.titolo_frequenza }}</h2>
+        <p class="section-header__text">{{ .Params.testo_frequenza }}</p>
+      </div>
+      {{ partial "components/frequenza-tabella.html" $corsi }}
+    </div>
+  </section>
+</div>
+{{ partial "cta-finale.html" . }}
+{{ end }}

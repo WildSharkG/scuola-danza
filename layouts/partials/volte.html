@@ -1,0 +1,2 @@
+{{/* Numero di lezioni in parole: 1 -> "1 lezione a settimana". */}}
+{{ return printf "%d %s a settimana" (int .) (cond (eq (int .) 1) "lezione" "lezioni") }}

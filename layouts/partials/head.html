@@ -1,31 +1,53 @@
+{{ $titolo := .Params.titolo_seo | default .Title | default site.Title }}
+{{ if eq .Kind "404" }}{{ $titolo = printf "Pagina non trovata | %s" site.Title }}{{ end }}
+{{ $descrizione := .Description | default site.Params.descrizione }}
+{{ $og := (resources.Get "img/foto/spettacolo.webp").Fill "1200x630 jpg q82 Center" }}
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ .Site.Title }}</title>
-  <meta name="description" content="{{ .Site.Params.descrizione }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ $titolo }}</title>
+  <meta name="description" content="{{ $descrizione }}">
 
-  {{/* Baseline di sicurezza indipendente dall'hosting: funziona ovunque il
-       sito venga servito, anche se l'host finale non permette di impostare
-       header HTTP custom (es. molte piattaforme di "static pages" gratuite
-       non lo consentono). Copre CSP (tranne frame-ancestors, che il tag
-       <meta> non può impostare: serve l'header HTTP vero, vedi
-       static/_headers e static/web.config) e Referrer-Policy.
-       X-Frame-Options, HSTS, X-Content-Type-Options e Permissions-Policy
-       NON hanno equivalente <meta>: richiedono l'header HTTP dell'hosting
-       scelto — vedi docs/DEPLOYMENT.md. */}}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  {{/* Content Security Policy nel <meta>: GitHub Pages non permette header
+       HTTP propri. Tutto è negato tranne ciò che serve davvero (default-src
+       'none'). Conseguenze pratiche:
+       - niente stili o script scritti dentro l'HTML, solo file;
+       - niente innerHTML e simili nel JavaScript (Trusted Types);
+       - l'unico contenuto esterno ammesso è la mappa di Google.
+       frame-ancestors non si può impostare da <meta>: vedi deploy/ per gli
+       header completi in caso di altro hosting. Tenere allineate le tre copie. */}}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src https://www.google.com/maps/embed; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#18253A">
 
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ "img/favicon-32x32.png" | relURL }}">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{ "img/favicon-16x16.png" | relURL }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ "img/apple-touch-icon.png" | relURL }}">
+  {{ if eq .Kind "404" }}
+  <meta name="robots" content="noindex">
+  {{ else }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ $titolo }}">
+  <meta property="og:description" content="{{ $descrizione }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $og.Permalink }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bambine in tutù oro e bianco sul palco durante uno spettacolo della scuola">
+  <meta name="twitter:card" content="summary_large_image">
+  {{ end }}
 
-  {{/* Font caricato con fallback di sistema per non introdurre una richiesta
-       verso server terzi (Google Fonts) di default: coerente con la scelta
-       "niente tracker/terze parti" fatta per il resto del sito. Quando si
-       deciderà l'hosting, si può sostituire con il file woff2 reale
-       auto-ospitato in assets/fonts/. */}}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ relURL "img/favicon-32x32.png" }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ relURL "img/favicon-16x16.png" }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ relURL "img/apple-touch-icon.png" }}">
+
+  <link rel="preload" as="font" type="font/woff2" href="{{ relURL "fonts/playfair-display-600.woff2" }}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ relURL "fonts/inter-variable.woff2" }}" crossorigin>
 
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ $js := resources.Get "js/main.js" | js.Build | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+
+  {{ if .IsHome }}{{ partial "dati-strutturati.html" (dict "immagine" $og.Permalink "descrizione" $descrizione) }}{{ end }}
 </head>

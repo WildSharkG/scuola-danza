@@ -1,8 +1,8 @@
-<section class="section" id="recensioni">
+{{ $recensioni := sort (where hugo.Data.recensioni "visibile" true) "ordine" }}
+<section class="section section--lilla" id="recensioni" aria-labelledby="titolo-recensioni">
   <div class="section__inner">
     {{ partial "section-header.html" . }}
-    {{ $recensioni := sort (where hugo.Data.recensioni "visibile" true) "ordine" }}
-    <div class="recensioni-grid">
+    <div class="recensioni">
       {{ range $recensioni }}{{ partial "components/recensione-card.html" . }}{{ end }}
     </div>
   </div>

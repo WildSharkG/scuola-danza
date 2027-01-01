@@ -1,0 +1,35 @@
+{{ $corsi := sort (where hugo.Data.corsi "visibile" true) "ordine" }}
+<section class="section" id="categorie" aria-labelledby="titolo-categorie">
+  <div class="section__inner">
+    {{ partial "section-header.html" . }}
+    <ul class="categorie-grid">
+      {{ range hugo.Data.categorie }}
+      {{ $categoria := . }}
+      <li class="categoria" data-reveal>
+        <div class="pannello pannello--{{ index .fasce 0 }}">
+          {{ if .immagine }}
+            {{ partial "components/foto.html" (dict "src" .immagine "alt" .immagine_alt "larghezze" (slice 400 700 1000) "sizes" "(max-width: 599px) 92vw, (max-width: 1099px) 46vw, 290px") }}
+          {{ else }}{{ partial "components/traccia.html" .traccia }}{{ end }}
+        </div>
+        <div class="categoria__corpo">
+          <h3 class="categoria__nome">{{ .nome }}</h3>
+          <p>{{ .descrizione }}</p>
+          {{ $nomi := slice }}
+          {{ range $corsi }}
+            {{ $f := partial "corso-fasce.html" . }}
+            {{/* Chi sta in tutte le fasce (lezioni private) non aiuta a scegliere. */}}
+            {{ if and (intersect $f $categoria.fasce) (lt (len $f) (len hugo.Data.fasce)) }}{{ $nomi = $nomi | append .nome }}{{ end }}
+          {{ end }}
+          <p class="categoria__corsi">{{ delimit $nomi ", " }}</p>
+          <p class="categoria__link">
+            {{ range .fasce }}
+              {{ $fascia := index (where hugo.Data.fasce "id" .) 0 }}
+              <a class="link-freccia" href="{{ relURL "corsi/" }}?fascia={{ . }}#catalogo">{{ if gt (len $categoria.fasce) 1 }}Corsi {{ lower $fascia.nome }}{{ else }}Scopri i corsi<span class="nascosto"> {{ $fascia.nome }}</span>{{ end }} {{ partial "components/icona.html" "freccia" }}</a>
+            {{ end }}
+          </p>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>

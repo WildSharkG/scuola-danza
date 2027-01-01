@@ -1,9 +1,7 @@
 ---
 tipo: "contatti"
-nav_label: "Contatti"
-eyebrow: "CONTATTI"
 titolo: "Vieni a trovarci"
-ordine: 6
+ordine: 7
 attivo: true
 build:
   render: never
