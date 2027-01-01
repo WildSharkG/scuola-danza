@@ -1,4 +1,4 @@
-Galleria di saggi, spettacoli e prove, mostrata nella sezione "La scuola".
+Galleria di saggi, spettacoli e prove, mostrata nella pagina "La scuola".
 Finché qui non ci sono foto, la galleria non appare.
 
 Metti qui le foto (jpg, png o webp): l'ordine è alfabetico. Il nome del file

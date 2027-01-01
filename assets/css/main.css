@@ -929,7 +929,7 @@ main:focus {
   margin-bottom: 1rem;
 }
 
-.insegnante h4 {
+.insegnante h3 {
   font-size: var(--t-scheda);
 }
 
@@ -938,11 +938,89 @@ main:focus {
   font-weight: 600;
 }
 
-.certificazioni + .sottotitolo {
-  margin-top: var(--s5);
+.scuola__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin-bottom: var(--s5);
+}
+
+.prosa {
+  max-width: 40rem;
+}
+
+.prosa p + p {
+  margin-top: 1.1rem;
+}
+
+.racconto {
+  display: grid;
+  gap: var(--s5);
+}
+
+.racconto__blocco,
+.direttrice {
+  display: grid;
+  gap: var(--s3);
+}
+
+.racconto .prosa p:first-child {
+  color: var(--notte);
+  font-size: var(--t-guida);
+}
+
+.valori {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--s3) var(--s4);
+}
+
+.valori li {
+  padding-top: var(--s2);
+  border-top: 2px solid var(--notte);
+}
+
+.valori h3 {
+  margin-bottom: 0.3rem;
+  font-size: var(--t-scheda);
+}
+
+.valori__chiusura {
+  max-width: 44rem;
+  margin-top: var(--s4);
+  color: var(--notte);
+  font: 600 var(--t-scheda)/1.45 var(--font-titoli);
+}
+
+.direttrice__lato .insegnante__ruolo {
+  margin-top: 0.5rem;
+  font-size: var(--t-guida);
+}
+
+.direttrice__lato .insegnante__foto {
+  margin-top: var(--s3);
+}
+
+.direttrice__qualifiche {
+  margin: var(--s3) 0 0.5rem;
+  font: 600 1.0625rem/1.3 var(--font-testo);
+}
+
+.qualifiche li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--bordo);
+  font-size: var(--t-piccolo);
 }
 
 @media (min-width: 900px) {
+  .racconto__blocco,
+  .direttrice {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+
   .certificazioni {
     grid-template-columns: 1fr 1fr;
     gap: clamp(2.5rem, 6vw, 5rem);
